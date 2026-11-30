@@ -122,7 +122,7 @@ export function points(name, n) {
   return (cache[key] = out);
 }
 
-const ease = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+export const ease = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 
 // Covers a demo with dots that travel from one interest to the next
 export class Evolve {

@@ -1,4 +1,4 @@
-import { Evolve, paint } from './shapes.js';
+import { Evolve, paint, points, ease } from './shapes.js';
 
 const $ = (s, e = document) => e.querySelector(s);
 const $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -220,6 +220,52 @@ function drawWave(t) {
     const a = waves[k](u, t) * (1 - mix) + waves[(k + 1) % 4](u, t) * mix;
     const b = Math.max(3, Math.abs(a) * h * 0.85 * energy * 1.25);
     wx.fillRect(x, h - b, 4, b);
+  }
+}
+
+// The photo breaks into dots, becomes an interest, then comes back
+const face = $('#face'), faceImg = $('img', face), faceC = $('canvas', face), fx = faceC.getContext('2d');
+const faceList = ['Drums', 'Cars', 'Motorbikes', 'AI', 'GPUs'];
+const FN = 2400;
+let facePx = null, faceT = 0, faceI = 0;
+function readFace() {
+  const k = document.createElement('canvas');
+  k.width = k.height = 120;
+  const c = k.getContext('2d');
+  c.drawImage(faceImg, 0, 0, 120, 120);
+  const d = c.getImageData(0, 0, 120, 120).data;
+  // a sunflower layout fills the round frame evenly
+  facePx = Array.from({ length: FN }, (_, i) => {
+    const r = 0.5 * Math.sqrt((i + 0.5) / FN), a = i * 2.39996, x = Math.cos(a) * r, y = Math.sin(a) * r;
+    const o = (Math.floor((y + 0.5) * 119) * 120 + Math.floor((x + 0.5) * 119)) * 4;
+    return [x, y, `rgb(${d[o]},${d[o + 1]},${d[o + 2]})`];
+  }).sort((p, q) => Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0]));
+}
+if (faceImg.complete) readFace(); else faceImg.onload = readFace;
+watch.observe(face);
+face.onclick = () => { if (!still && (faceT < 5 || faceT > 11)) faceT = 5; };
+function drawFace(dt) {
+  if (!facePx || still) return;
+  faceT += dt;
+  if (faceT > 11.6) { faceT = 0; faceI = (faceI + 1) % faceList.length; }
+  const e = faceT - 5;
+  faceC.style.opacity = e < 0 ? 0 : Math.min(1, e * 4, (6.6 - e) * 3);
+  if (e < 0) return;
+  const r = Math.min(devicePixelRatio, 2), w = face.clientWidth;
+  if (faceC.width !== Math.round(w * r)) faceC.width = faceC.height = Math.round(w * r);
+  fx.setTransform(r, 0, 0, r, 0, 0);
+  fx.fillStyle = '#eef2ec';
+  fx.fillRect(0, 0, w, w);
+  const to = points(faceList[faceI], FN), dot = w / 110;
+  for (let i = 0; i < FN; i++) {
+    const p = facePx[i], q = to[i], lag = ((i * 0.618) % 1) * 0.5;
+    const m = ease(clamp((e - 0.5 - lag) / 1.1)) * (1 - ease(clamp((e - 4 - lag) / 1.1)));
+    const swirl = Math.sin(m * Math.PI) * 0.14;
+    const x = p[0] + (q[0] * 0.86 - p[0]) * m - p[1] * swirl, y = p[1] + (q[1] * 0.86 - p[1]) * m + p[0] * swirl;
+    fx.fillStyle = p[2];
+    fx.beginPath();
+    fx.arc(w / 2 + x * w, w / 2 + y * w, dot * (1 - m * 0.45), 0, 7);
+    fx.fill();
   }
 }
 
@@ -583,6 +629,7 @@ function frame(now) {
     if (sinceEvolve > 8) evolveTo((at + 1) % interests.length);
   }
   if (visible.has(waveC)) drawWave(still ? 1 : t);
+  if (visible.has(face)) drawFace(dt);
   if (visible.has(tach) || engine) drawTach(dt, still ? 0 : t);
 }
 requestAnimationFrame(frame);
