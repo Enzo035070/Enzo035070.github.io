@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -44,12 +44,12 @@
       <p class="lede">Computer science student at the University of Toronto. I build AI systems and native apps.</p>
     </div>
     <div class="seq" aria-label="Drum sequencer" role="group">
-      <div class="evo"><div class="chips" id="chips" role="group" aria-label="Interests"></div><p id="story">Drumming since 2016. Trinity Grade 4, school bands and weekend rock shows.</p></div>
+      <div class="evo"><div class="chips" id="chips" role="group" aria-label="Interests"></div><p id="story">Studying CS at U of T. Founder of Faktual.ai.</p></div>
       <div class="seq-top">
         <button class="btn solid" id="play" type="button" aria-pressed="false">Play groove</button>
         <button class="btn" id="sound" type="button" aria-pressed="false">Turn sound on</button>
         <label class="bpm" for="bpm"><span id="bpmOut">96</span> BPM<input id="bpm" type="range" min="60" max="160" value="96"></label>
-        <p class="hint">Tap the drums, or use keys <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></p>
+        <p class="hint">Tap the model, or use keys <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></p>
       </div>
       <div class="grid" id="grid"></div>
     </div>
@@ -175,7 +175,7 @@
 <section class="tools" aria-label="Tools I use">
   <div class="mq" data-dir="1"><p>Python</p><p>Swift</p><p>Java</p><p>TypeScript</p><p>C#</p><p>PyTorch</p></div>
   <div class="mq alt" data-dir="-1"><p>FastAPI</p><p>SwiftUI</p><p>Transformers</p><p>React</p><p>scikit-learn</p><p>Ollama</p></div>
-  <div class="mq" data-dir="1"><p>Drums</p><p>Cars</p><p>Motorbikes</p><p>AI</p><p>GPUs</p><p>Games</p></div>
+  <div class="mq" data-dir="1"><p>AI</p><p>Drums</p><p>Cars</p><p>Motorbikes</p><p>GPUs</p><p>Games</p></div>
 </section>
 
 <section class="garage" id="garage">
@@ -201,6 +201,6 @@
   <footer class="wrap"><span>Tanay Enzo Narang</span><span>Mississauga, Ontario</span></footer>
 </section>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

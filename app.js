@@ -1,4 +1,4 @@
-import { Evolve, paint, points, ease } from './shapes.js';
+import { Evolve, paint, points, ease } from './shapes.js?v=3';
 
 const $ = (s, e = document) => e.querySelector(s);
 const $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -81,7 +81,7 @@ function strike(name) {
   if (!still) pulse(name === 'kick' ? 1 : name === 'snare' ? 2 : 0, count);
   ripple(name);
 }
-import('./kit.js')
+import('./kit.js?v=3')
   .then(m => { kit = m.makeKit($('#kit'), n => { if (!userTouched) enableSound(true); strike(n); }); })
   .catch(e => console.warn('3D kit not available', e));
 
@@ -97,18 +97,18 @@ addEventListener('keydown', e => {
 
 // Interests the stage evolves through
 const interests = [
+  ['AI', 'Studying CS at U of T. Founder of Faktual.ai.', 'AI / Student'],
   ['Drums', 'Drumming since 2016. Trinity Grade 4, school bands and weekend rock shows.'],
   ['Cars', 'Led a team of five in F1 in Schools India, and engineered the car.'],
   ['Motorbikes', 'Aspiring biker. The bike is still a plan.'],
-  ['AI', 'Founder of Faktual.ai. I research how machines read text and hear emotion.'],
   ['GPUs', 'Learning to write GPU kernels in Triton on my own card.']
 ];
 let at = 0, auto = !still, sinceEvolve = 0, want = -1;
-const chips = interests.map(([n], i) => {
+const chips = interests.map(([n, , label = n], i) => {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'chip';
-  b.textContent = n;
+  b.textContent = label;
   b.setAttribute('aria-pressed', i === 0);
   b.onclick = () => { want = i; auto = false; };
   $('#chips').append(b);
@@ -225,7 +225,7 @@ function drawWave(t) {
 
 // The photo breaks into dots, becomes an interest, then comes back
 const face = $('#face'), faceImg = $('img', face), faceC = $('canvas', face), fx = faceC.getContext('2d');
-const faceList = ['Drums', 'Cars', 'Motorbikes', 'AI', 'GPUs'];
+const faceList = ['AI', 'Cap', 'Drums', 'Cars', 'Motorbikes', 'GPUs'];
 const FN = 2400;
 let facePx = null, faceT = 0, faceI = 0;
 function readFace() {

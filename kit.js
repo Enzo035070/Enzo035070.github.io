@@ -249,6 +249,18 @@ export function makeKit(canvas, onPick) {
     });
   });
 
+  // graduation cap over the network
+  const cap = new THREE.Group();
+  cap.position.set(0, 3.95, 0);
+  cap.rotation.set(0.2, 0.5, -0.08);
+  netG.add(cap);
+  mesh(new THREE.CylinderGeometry(0.62, 0.7, 0.5, 40), ink, cap, 0, -0.28, 0);
+  box(cap, ink, 2, 0.1, 2, 0, 0.02, 0).rotation.y = Math.PI / 4;
+  mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 20), brass, cap, 0, 0.11, 0);
+  bar(cap, brass, [0, 0.11, 0], [1.2, 0.1, 0.1], 0.025);
+  bar(cap, brass, [1.2, 0.1, 0.1], [1.24, -0.5, 0.1], 0.025);
+  mesh(new THREE.ConeGeometry(0.11, 0.34, 16), brass, cap, 1.24, -0.6, 0.1);
+
   const gpuG = new THREE.Group();
   box(gpuG, ink, 5, 2.1, 0.5, 0, 1.9, 0);
   box(gpuG, shell, 5.05, 0.16, 0.62, 0, 2.95, 0);
@@ -316,10 +328,10 @@ export function makeKit(canvas, onPick) {
     }
     cloud[n] = arr;
     forms[n].traverse(o => { if (o.isMesh) o.material.clippingPlanes = [cut]; });
-    forms[n].visible = n === 'Drums';
+    forms[n].visible = n === 'AI';
   }
   const pg = new THREE.BufferGeometry();
-  pg.setAttribute('position', new THREE.BufferAttribute(cloud.Drums.slice(), 3));
+  pg.setAttribute('position', new THREE.BufferAttribute(cloud.AI.slice(), 3));
   const tint = new Float32Array(N * 3), hues = [0xe6b04a, 0x9ad9c4, 0xeef2ec, 0xf0563a].map(h => new THREE.Color(h));
   for (let i = 0; i < N; i++) hues[i % 10 === 0 ? 3 : i % 3].toArray(tint, i * 3);
   pg.setAttribute('color', new THREE.BufferAttribute(tint, 3));
@@ -328,7 +340,7 @@ export function makeKit(canvas, onPick) {
   dots.visible = false;
   scene.add(dots);
 
-  let form = 'Drums', from = 'Drums', morph = 1, beat = 0;
+  let form = 'AI', from = 'AI', morph = 1, beat = 0;
   function show(name) {
     if (!forms[name] || name === form || morph < 1) return false;
     from = form;
@@ -427,7 +439,7 @@ export function makeKit(canvas, onPick) {
     beat *= Math.exp(-dt * 6);
     if (form !== 'Drums') {
       forms[form].scale.setScalar(base[form] * (1 + beat * 0.03));
-      forms[form].position.y = form === 'AI' || form === 'GPUs' ? Math.sin(t * 1.4) * 0.07 + (form === 'AI' ? 0.45 : 0.1) : 0.1;
+      forms[form].position.y = form === 'AI' || form === 'GPUs' ? Math.sin(t * 1.4) * 0.07 + 0.1 : 0.1;
       for (const w of spin[form] || []) w.rotation.z += still ? 0 : dt * (form === 'GPUs' ? 7 + beat * 16 : 4 + beat * 14);
       for (const n of nodes) {
         n.userData.v = (n.userData.v || 0) * Math.exp(-dt * 4);
