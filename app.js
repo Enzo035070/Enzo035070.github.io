@@ -97,7 +97,7 @@ addEventListener('keydown', e => {
 
 // Interests the stage evolves through
 const interests = [
-  ['AI', 'Studying CS at U of T. Founder of Faktual.ai.', 'AI / Student'],
+  ['AI', 'Studying computer science at the University of Toronto. I build tools that spot misinformation.', 'AI / Student'],
   ['Drums', 'Drumming since 2016. Trinity Grade 4, school bands and weekend rock shows.'],
   ['Cars', 'Led a team of five in F1 in Schools India, and engineered the car.'],
   ['Motorbikes', 'Aspiring biker. The bike is still a plan.'],
